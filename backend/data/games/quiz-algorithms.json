@@ -1,0 +1,41 @@
+{
+  "gameId": "quiz-algorithms",
+  "title": "Algorithms & Data Structures Quiz",
+  "description": "Quick quiz on algorithms and data structures for CS students.",
+  "gameType": "quiz",
+  "difficulty": "medium",
+  "skillTags": ["algorithms", "data structures", "problem solving"],
+  "timeLimitSeconds": 180,
+  "maxScore": 100,
+  "content": {
+    "maxScore": 100,
+    "questions": [
+      {
+        "question": "What is the time complexity of binary search on a sorted array?",
+        "options": ["O(n)", "O(log n)", "O(n log n)", "O(1)"],
+        "correctAnswer": "O(log n)"
+      },
+      {
+        "question": "Which data structure uses LIFO?",
+        "options": ["Queue", "Stack", "Array", "Linked List"],
+        "correctAnswer": "Stack"
+      },
+      {
+        "question": "What is the best-case time complexity of Quick Sort?",
+        "options": ["O(n)", "O(n^2)", "O(n log n)", "O(log n)"],
+        "correctAnswer": "O(n log n)"
+      },
+      {
+        "question": "In a BST, inorder traversal gives:",
+        "options": ["Random order", "Sorted order", "Reverse order", "Level order"],
+        "correctAnswer": "Sorted order"
+      },
+      {
+        "question": "Which algorithm is used for shortest path in unweighted graph?",
+        "options": ["Dijkstra", "BFS", "DFS", "Bellman-Ford"],
+        "correctAnswer": "BFS"
+      }
+    ]
+  },
+  "active": true
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "_id": "17716094789373g1e509",
+    "userId": "1771609421220w1hyymq",
+    "gameId": "simulation-system-design",
+    "gameType": "simulation",
+    "score": 0,
+    "maxScore": 100,
+    "timeSpentSeconds": 23,
+    "timeLimitSeconds": 300,
+    "accuracy": 0,
+    "attempts": 1,
+    "completed": true,
+    "skillTags": [
+      "system design",
+      "communication",
+      "problem solving"
+    ],
+    "difficulty": "hard",
+    "createdAt": "2026-02-20T17:44:38.938Z"
+  },
+  {
+    "_id": "1771609613299t7nrol4",
+    "userId": "1771609421220w1hyymq",
+    "gameId": "quiz-algorithms",
+    "gameType": "quiz",
+    "score": 5,
+    "maxScore": 100,
+    "timeSpentSeconds": 16,
+    "timeLimitSeconds": 180,
+    "accuracy": 0,
+    "attempts": 1,
+    "completed": true,
+    "skillTags": [
+      "algorithms",
+      "data structures",
+      "problem solving"
+    ],
+    "difficulty": "medium",
+    "createdAt": "2026-02-20T17:46:53.299Z"
+  }
+]

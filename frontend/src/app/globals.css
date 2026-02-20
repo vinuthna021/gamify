@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0f0f12;
+  --card: #16161a;
+  --border: #2a2a2e;
+  --accent: #7c3aed;
+  --gold: #f59e0b;
+}
+
+body {
+  background: var(--bg);
+  color: #e4e4e7;
+}
+
+.progress-bar {
+  transition: width 0.6s ease-out;
+}

@@ -1,0 +1,201 @@
+[
+  {
+    "_id": "quiz-algorithms-1771609106685",
+    "gameId": "quiz-algorithms",
+    "title": "Algorithms & Data Structures Quiz",
+    "description": "Quick quiz on algorithms and data structures for CS students.",
+    "gameType": "quiz",
+    "difficulty": "medium",
+    "skillTags": [
+      "algorithms",
+      "data structures",
+      "problem solving"
+    ],
+    "timeLimitSeconds": 180,
+    "maxScore": 100,
+    "content": {
+      "maxScore": 100,
+      "questions": [
+        {
+          "question": "What is the time complexity of binary search on a sorted array?",
+          "options": [
+            "O(n)",
+            "O(log n)",
+            "O(n log n)",
+            "O(1)"
+          ],
+          "correctAnswer": "O(log n)"
+        },
+        {
+          "question": "Which data structure uses LIFO?",
+          "options": [
+            "Queue",
+            "Stack",
+            "Array",
+            "Linked List"
+          ],
+          "correctAnswer": "Stack"
+        },
+        {
+          "question": "What is the best-case time complexity of Quick Sort?",
+          "options": [
+            "O(n)",
+            "O(n^2)",
+            "O(n log n)",
+            "O(log n)"
+          ],
+          "correctAnswer": "O(n log n)"
+        },
+        {
+          "question": "In a BST, inorder traversal gives:",
+          "options": [
+            "Random order",
+            "Sorted order",
+            "Reverse order",
+            "Level order"
+          ],
+          "correctAnswer": "Sorted order"
+        },
+        {
+          "question": "Which algorithm is used for shortest path in unweighted graph?",
+          "options": [
+            "Dijkstra",
+            "BFS",
+            "DFS",
+            "Bellman-Ford"
+          ],
+          "correctAnswer": "BFS"
+        }
+      ]
+    },
+    "active": true,
+    "createdAt": "2026-02-20T17:38:26.685Z",
+    "updatedAt": "2026-02-20T17:38:26.685Z"
+  },
+  {
+    "_id": "quiz-ds-basics-1771609106686",
+    "gameId": "quiz-ds-basics",
+    "title": "Data Science Basics Quiz",
+    "description": "Test your fundamentals in data science and statistics.",
+    "gameType": "quiz",
+    "difficulty": "easy",
+    "skillTags": [
+      "data science",
+      "statistics",
+      "python"
+    ],
+    "timeLimitSeconds": 120,
+    "maxScore": 100,
+    "content": {
+      "maxScore": 100,
+      "questions": [
+        {
+          "question": "What is the mean of the dataset [2, 4, 6, 8, 10]?",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "8"
+          ],
+          "correctAnswer": "6"
+        },
+        {
+          "question": "Which library is commonly used for data manipulation in Python?",
+          "options": [
+            "NumPy",
+            "Pandas",
+            "Matplotlib",
+            "Scikit-learn"
+          ],
+          "correctAnswer": "Pandas"
+        },
+        {
+          "question": "What does standard deviation measure?",
+          "options": [
+            "Central tendency",
+            "Spread of data",
+            "Correlation",
+            "Probability"
+          ],
+          "correctAnswer": "Spread of data"
+        },
+        {
+          "question": "Which technique is used for dimensionality reduction?",
+          "options": [
+            "PCA",
+            "K-means",
+            "Linear Regression",
+            "Decision Tree"
+          ],
+          "correctAnswer": "PCA"
+        },
+        {
+          "question": "What is overfitting in machine learning?",
+          "options": [
+            "Model performs well on training but poorly on test",
+            "Model underperforms on training",
+            "Data is imbalanced",
+            "Feature scaling issue"
+          ],
+          "correctAnswer": "Model performs well on training but poorly on test"
+        }
+      ]
+    },
+    "active": true,
+    "createdAt": "2026-02-20T17:38:26.686Z",
+    "updatedAt": "2026-02-20T17:38:26.686Z"
+  },
+  {
+    "_id": "simulation-system-design-1771609106686",
+    "gameId": "simulation-system-design",
+    "title": "System Design Scenario",
+    "description": "Choose the right design decisions in a scenario.",
+    "gameType": "simulation",
+    "difficulty": "hard",
+    "skillTags": [
+      "system design",
+      "communication",
+      "problem solving"
+    ],
+    "timeLimitSeconds": 300,
+    "maxScore": 100,
+    "content": {
+      "maxScore": 100,
+      "steps": [
+        {
+          "prompt": "You need to design a URL shortener. What should be the primary consideration for generating short codes?",
+          "choices": [
+            "Use sequential IDs",
+            "Use hash of long URL",
+            "Use random alphanumeric",
+            "Use base62 encoding of timestamp"
+          ],
+          "correctChoice": "Use base62 encoding of timestamp"
+        },
+        {
+          "prompt": "For a read-heavy social feed, which caching strategy is most suitable?",
+          "choices": [
+            "Write-through",
+            "Write-behind",
+            "Cache-aside with TTL",
+            "No cache"
+          ],
+          "correctChoice": "Cache-aside with TTL"
+        },
+        {
+          "prompt": "To scale a database under high write load, what is a common approach?",
+          "choices": [
+            "Vertical scaling only",
+            "Read replicas",
+            "Sharding by user ID",
+            "Increase connection pool"
+          ],
+          "correctChoice": "Sharding by user ID"
+        }
+      ]
+    },
+    "active": true,
+    "createdAt": "2026-02-20T17:38:26.686Z",
+    "updatedAt": "2026-02-20T17:38:26.686Z"
+  }
+]

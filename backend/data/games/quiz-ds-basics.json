@@ -1,0 +1,41 @@
+{
+  "gameId": "quiz-ds-basics",
+  "title": "Data Science Basics Quiz",
+  "description": "Test your fundamentals in data science and statistics.",
+  "gameType": "quiz",
+  "difficulty": "easy",
+  "skillTags": ["data science", "statistics", "python"],
+  "timeLimitSeconds": 120,
+  "maxScore": 100,
+  "content": {
+    "maxScore": 100,
+    "questions": [
+      {
+        "question": "What is the mean of the dataset [2, 4, 6, 8, 10]?",
+        "options": ["4", "5", "6", "8"],
+        "correctAnswer": "6"
+      },
+      {
+        "question": "Which library is commonly used for data manipulation in Python?",
+        "options": ["NumPy", "Pandas", "Matplotlib", "Scikit-learn"],
+        "correctAnswer": "Pandas"
+      },
+      {
+        "question": "What does standard deviation measure?",
+        "options": ["Central tendency", "Spread of data", "Correlation", "Probability"],
+        "correctAnswer": "Spread of data"
+      },
+      {
+        "question": "Which technique is used for dimensionality reduction?",
+        "options": ["PCA", "K-means", "Linear Regression", "Decision Tree"],
+        "correctAnswer": "PCA"
+      },
+      {
+        "question": "What is overfitting in machine learning?",
+        "options": ["Model performs well on training but poorly on test", "Model underperforms on training", "Data is imbalanced", "Feature scaling issue"],
+        "correctAnswer": "Model performs well on training but poorly on test"
+      }
+    ]
+  },
+  "active": true
+}

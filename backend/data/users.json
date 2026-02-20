@@ -1,0 +1,74 @@
+[
+  {
+    "email": "admin@demo.com",
+    "password": "$2a$10$aDTn9Sx44Bp1tGZ8tW.w1ewuxxMnjXXLyZ2NY5hFrhhpNr55xrwcW",
+    "name": "Admin Demo",
+    "role": "admin",
+    "xp": 0,
+    "level": 1,
+    "streak": 0,
+    "skills": [],
+    "badges": [],
+    "_id": "admin-1",
+    "createdAt": "2026-02-20T17:38:26.680Z"
+  },
+  {
+    "email": "student@demo.com",
+    "password": "$2a$10$zFAnD.pzUv9DsojdBopyFOMKbUEfORX/AmZFY6LH.yGrMfuICxaNK",
+    "name": "Student Demo",
+    "role": "student",
+    "xp": 0,
+    "level": 1,
+    "streak": 0,
+    "skills": [],
+    "badges": [],
+    "_id": "student-1",
+    "createdAt": "2026-02-20T17:38:26.682Z"
+  },
+  {
+    "_id": "1771609421220w1hyymq",
+    "email": "jaswanthn416@gmail.com",
+    "password": "$2a$10$CRXHHbWhdJaAU6h4hA2NGuFqW2tJqAHF7t18fTe9tXHTrBo52LO4i",
+    "name": "jaswanth",
+    "role": "student",
+    "createdAt": "2026-02-20T17:43:41.220Z",
+    "xp": 3,
+    "level": 1,
+    "skills": [
+      {
+        "tag": "system design",
+        "score": 0,
+        "attempts": 1,
+        "lastResponseTime": 23
+      },
+      {
+        "tag": "communication",
+        "score": 0,
+        "attempts": 1,
+        "lastResponseTime": 23
+      },
+      {
+        "tag": "problem solving",
+        "score": 0,
+        "attempts": 2,
+        "lastResponseTime": 16
+      },
+      {
+        "tag": "algorithms",
+        "score": 0,
+        "attempts": 1,
+        "lastResponseTime": 16
+      },
+      {
+        "tag": "data structures",
+        "score": 0,
+        "attempts": 1,
+        "lastResponseTime": 16
+      }
+    ],
+    "streak": 1,
+    "lastActiveDate": "2026-02-20",
+    "badges": [],
+    "updatedAt": "2026-02-20T17:46:53.295Z"
+  }
+]

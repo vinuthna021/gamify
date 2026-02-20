@@ -1,0 +1,31 @@
+{
+  "gameId": "simulation-system-design",
+  "title": "System Design Scenario",
+  "description": "Choose the right design decisions in a scenario.",
+  "gameType": "simulation",
+  "difficulty": "hard",
+  "skillTags": ["system design", "communication", "problem solving"],
+  "timeLimitSeconds": 300,
+  "maxScore": 100,
+  "content": {
+    "maxScore": 100,
+    "steps": [
+      {
+        "prompt": "You need to design a URL shortener. What should be the primary consideration for generating short codes?",
+        "choices": ["Use sequential IDs", "Use hash of long URL", "Use random alphanumeric", "Use base62 encoding of timestamp"],
+        "correctChoice": "Use base62 encoding of timestamp"
+      },
+      {
+        "prompt": "For a read-heavy social feed, which caching strategy is most suitable?",
+        "choices": ["Write-through", "Write-behind", "Cache-aside with TTL", "No cache"],
+        "correctChoice": "Cache-aside with TTL"
+      },
+      {
+        "prompt": "To scale a database under high write load, what is a common approach?",
+        "choices": ["Vertical scaling only", "Read replicas", "Sharding by user ID", "Increase connection pool"],
+        "correctChoice": "Sharding by user ID"
+      }
+    ]
+  },
+  "active": true
+}

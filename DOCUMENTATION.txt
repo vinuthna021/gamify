@@ -1,0 +1,363 @@
+================================================================================
+  GAMIFY LEARNING, AMPLIFY EMPLOYABILITY - COMPLETE PROJECT DOCUMENTATION
+================================================================================
+
+This document describes everything that was built in this full-stack hackathon
+project: architecture, backend, frontend, engines, APIs, data, and setup.
+
+--------------------------------------------------------------------------------
+1. PROJECT OVERVIEW
+--------------------------------------------------------------------------------
+
+Title:     Gamify Learning, Amplify Employability
+Purpose:   Hackathon-ready platform for BTech CS, AIML, and Data Science students
+           to learn via JSON-driven games and improve employability.
+Scope:     24-hour hackathon, zero budget, demo-ready, modular.
+
+Key features:
+  - Reusable JSON game engine (quiz, coding challenge, simulation)
+  - Adaptive intelligence (accuracy, time, attempts; difficulty; recommendations)
+  - Employability engine (skill gap, career score, resume summary, internship match)
+  - Gamified UI (XP, levels, badges, leaderboard, streaks)
+  - Role-based access: Student, Admin, Mentor, Recruiter
+  - Analytics dashboards for students and admins
+
+--------------------------------------------------------------------------------
+2. TECH STACK (ZERO BUDGET)
+--------------------------------------------------------------------------------
+
+Frontend:
+  - Next.js 14 (App Router)
+  - React 18
+  - Tailwind CSS
+  - Recharts (charts)
+  - TypeScript
+
+Backend:
+  - Node.js
+  - Express
+  - JWT (jsonwebtoken) for authentication
+  - bcryptjs for password hashing
+  - cors, dotenv
+
+Storage:
+  - Default: JSON files in backend/data/ (no database required)
+  - Optional: MongoDB via Mongoose (when USE_JSON_STORAGE=false)
+
+No paid APIs or services are used.
+
+--------------------------------------------------------------------------------
+3. ARCHITECTURE AND MODULES
+--------------------------------------------------------------------------------
+
+The app is split into six logical modules:
+
+  (1) GAME ENGINE
+      Location: backend/src/engines/gameEngine/
+      - loader.js: Loads games from JSON files (data/games/*.json) or from
+        gameDefinitions collection. Merges file-based and DB-based games when listing.
+      - runner.js: Runs quiz, coding, and simulation games; scores answers;
+        returns score, maxScore, accuracy, timeSpent. No code change needed for new games.
+
+  (2) INTELLIGENCE ENGINE
+      Location: backend/src/engines/intelligenceEngine/
+      - tracker.js: Updates user skills from game results (accuracy, response time,
+        attempts); updates streak and lastActiveDate; computes XP and level from session.
+      - recommender.js: Identifies weak/strong skills; recommends next games based on
+        skill tags and play history; builds learning path (rule-based, no paid AI).
+
+  (3) EMPLOYABILITY ENGINE
+      Location: backend/src/engines/employabilityEngine/
+      - skillGap.js: Compares user skills to target skills list; returns gap, needsWork.
+      - careerScore.js: Career readiness score from skills, XP, level, streak, badges.
+      - resumeSummary.js: Resume-ready skill summary and highlights.
+      - internshipMatch.js: Matches user skills to mock internship roles; returns match score.
+
+  (4) ANALYTICS ENGINE
+      Location: backend/src/engines/analyticsEngine/
+      - aggregator.js: studentAnalytics(userId) - sessions, byGame, bySkill, scoreTrend;
+        adminAnalytics() - total users/sessions, byRole, skillHeatmap, gamePopularity;
+        leaderboard is built from users sorted by XP.
+
+  (5) API LAYER
+      Location: backend/src/routes/, backend/src/controllers/
+      - REST APIs for auth, games, intelligence, employability, analytics, admin.
+      - JWT middleware (auth, requireRole, attachUser).
+
+  (6) UI LAYER
+      Location: frontend/
+      - Next.js App Router pages: Home, Login, Register, Dashboard, Games, Game Play,
+        Employability, Analytics, Leaderboard, Admin.
+      - Reusable components: Nav, XPBar, Badges.
+      - API client in src/lib/api.ts (auth, games, intelligence, employability, analytics).
+
+--------------------------------------------------------------------------------
+4. BACKEND - EVERYTHING DONE
+--------------------------------------------------------------------------------
+
+4.1 Configuration
+  - backend/src/config/index.js
+    Reads PORT, JWT_SECRET, USE_JSON_STORAGE, MONGODB_URI from environment.
+  - backend/.env.example and backend/.env
+    Template and actual env (PORT=4000, JWT_SECRET, USE_JSON_STORAGE=true).
+
+4.2 Database / Storage
+  - backend/src/db/jsonStorage.js
+    File-based storage: read, write, find, findOne, insert, update, remove for
+    JSON files in backend/data/ (users.json, gameSessions.json, gameDefinitions.json).
+  - backend/src/db/adapters.js
+    getAdapter(collection) returns an object with find, findOne, insert, update, remove,
+    read, write - used when USE_JSON_STORAGE is true. Otherwise MongoDB would be used.
+
+4.3 Models (for optional MongoDB)
+  - backend/src/models/User.js
+    Schema: email, password, name, role, xp, level, streak, lastActiveDate, skills, badges.
+  - backend/src/models/GameSession.js
+    Schema: userId, gameId, gameType, score, maxScore, timeSpentSeconds, accuracy, etc.
+  - backend/src/models/GameDefinition.js
+    Schema: gameId, title, gameType, difficulty, skillTags, timeLimitSeconds, maxScore, content.
+
+4.4 Middleware
+  - backend/src/middleware/auth.js
+    auth: verifies JWT, sets req.userId, req.userRole, req.user.
+    requireRole(...roles): returns 403 if role not in list.
+    attachUser: loads user doc into req.userDoc when using JSON storage.
+
+4.5 Game Engine
+  - backend/src/engines/gameEngine/loader.js
+    loadFromFile(gameId), loadFromDb(gameId), listGames() - merges DB and data/games/*.json.
+  - backend/src/engines/gameEngine/runner.js
+    validateAnswer(), scoreQuiz(), scoreCoding(), scoreSimulation(), runGame().
+
+4.6 Intelligence Engine
+  - backend/src/engines/intelligenceEngine/tracker.js
+    ensureSkills(), updateStreak(), xpForSession(), levelFromXp().
+  - backend/src/engines/intelligenceEngine/recommender.js
+    getWeakSkills(), getStrongSkills(), recommendNext(), getLearningPath().
+
+4.7 Employability Engine
+  - backend/src/engines/employabilityEngine/skillGap.js
+    getSkillGap(user), TARGET_SKILLS list.
+  - backend/src/engines/employabilityEngine/careerScore.js
+    careerReadinessScore(userId) - weighted score from skills, XP, level, consistency, badges.
+  - backend/src/engines/employabilityEngine/resumeSummary.js
+    resumeReadySkillSummary(userId) - summary text, skills list, highlights.
+  - backend/src/engines/employabilityEngine/internshipMatch.js
+    internshipMatch(userId) - MOCK_INTERNSHIPS, matchScore(), returns matches.
+
+4.8 Analytics Engine
+  - backend/src/engines/analyticsEngine/aggregator.js
+    studentAnalytics(userId), adminAnalytics(), leaderboard via getAdapter.
+
+4.9 Controllers
+  - backend/src/controllers/authController.js   -> register, login, me
+  - backend/src/controllers/gameController.js  -> getGames, getGameById, submitGame
+  - backend/src/controllers/intelligenceController.js -> getRecommendations, getPath
+  - backend/src/controllers/employabilityController.js -> skillGap, careerScore, resumeSummary, internshipMatches
+  - backend/src/controllers/analyticsController.js -> getStudentAnalytics, getAdminAnalytics, getLeaderboard
+  - backend/src/controllers/adminController.js -> listUsers, createGame, uploadGameJson
+
+4.10 Routes
+  - backend/src/routes/auth.js       -> POST /register, POST /login, GET /me
+  - backend/src/routes/games.js      -> GET /, GET /:gameId, POST /submit (auth)
+  - backend/src/routes/intelligence.js -> GET /recommend, GET /learning-path (auth)
+  - backend/src/routes/employability.js -> GET /skill-gap, /career-score, /resume-summary, /internship-match (auth)
+  - backend/src/routes/analytics.js  -> GET /student (auth), GET /leaderboard, GET /admin (admin only)
+  - backend/src/routes/admin.js      -> GET /users, POST /games, POST /games/upload-json (admin only)
+
+4.11 Server
+  - backend/src/server.js
+    Express app, cors, json body parser; mounts /api/auth, /api/games, /api/intelligence,
+    /api/employability, /api/analytics, /api/admin; GET /api/health.
+
+4.12 Scripts and Data
+  - backend/scripts/seed.js
+    Creates admin@demo.com (admin123) and student@demo.com (student123); loads all
+    JSON files from data/games/ into data/gameDefinitions.json.
+  - backend/data/users.json, gameSessions.json, gameDefinitions.json
+    Initially empty or seeded by seed.js.
+  - backend/data/games/
+    Sample game JSON files: quiz-ds-basics.json, quiz-algorithms.json, simulation-system-design.json.
+
+--------------------------------------------------------------------------------
+5. FRONTEND - EVERYTHING DONE
+--------------------------------------------------------------------------------
+
+5.1 App Layout and Global Styles
+  - frontend/src/app/layout.tsx   -> Root layout, metadata, dark theme body.
+  - frontend/src/app/globals.css -> Tailwind directives, CSS variables (--bg, --card, --accent).
+
+5.2 Pages
+  - frontend/src/app/page.tsx
+    Home: hero, Get Started / Login, three feature cards (Game Engine, Intelligence, Employability).
+  - frontend/src/app/login/page.tsx
+    Login form; on success stores token in localStorage, redirects to /dashboard.
+  - frontend/src/app/register/page.tsx
+    Register form (name, email, password, role); same token + redirect.
+  - frontend/src/app/dashboard/page.tsx
+    Client-side: loads user, recommendations, leaderboard; shows XPBar, streak, badges,
+    recommended games, top 5 leaderboard; links to Games and Employability.
+  - frontend/src/app/games/page.tsx
+    Lists all games from API; cards with title, description, gameType, difficulty, skillTags.
+  - frontend/src/app/games/[gameId]/page.tsx
+    Loads single game; renders questions/steps with options or text input; submits
+    answers + timeSpentSeconds to POST /api/games/submit; shows result (score, XP).
+  - frontend/src/app/employability/page.tsx
+    Career readiness score, resume summary, skill gap (needs work), internship matches.
+  - frontend/src/app/analytics/page.tsx
+    Student analytics: total sessions, byGame, bySkill; Recharts bar charts for skill heatmap and score trend.
+  - frontend/src/app/leaderboard/page.tsx
+    Table: rank, name, level, XP, streak.
+  - frontend/src/app/admin/page.tsx
+    Admin-only: total users, sessions, byRole, skill heatmap, game popularity (Recharts).
+
+5.3 Components
+  - frontend/src/components/Nav.tsx
+    Sticky nav: logo, Dashboard, Games, Employability, Analytics, Leaderboard, Admin (if admin);
+    user XP/level or Login/Register; logout button.
+  - frontend/src/components/XPBar.tsx
+    Displays level, current XP, xpToNext; animated progress bar.
+  - frontend/src/components/Badges.tsx
+    Renders user badges with emoji mapping (e.g. first_win, streak_3).
+
+5.4 API Client
+  - frontend/src/lib/api.ts
+    api(path, options) with Authorization: Bearer token from localStorage.
+    auth: login, register, me.
+    games: list, get(gameId), submit(body).
+    intelligence: recommend, learningPath(limit).
+    employability: skillGap, careerScore, resumeSummary, internshipMatch.
+    analytics: student(userId?), leaderboard, admin.
+
+5.5 Config and Build
+  - frontend/next.config.js   -> rewrites /api/* to http://localhost:4000/api/*.
+  - frontend/tailwind.config.js -> dark theme colors (dark-bg, dark-card, dark-accent, dark-gold).
+  - frontend/tsconfig.json    -> paths @/* -> ./src/*.
+  - frontend/postcss.config.js, next-env.d.ts
+
+--------------------------------------------------------------------------------
+6. SAMPLE DATA AND GAME TEMPLATES
+--------------------------------------------------------------------------------
+
+6.1 Demo Users (after npm run seed)
+  - admin@demo.com   / admin123   (role: admin)
+  - student@demo.com / student123 (role: student)
+
+6.2 Game JSON Schema (backend/data/games/*.json)
+  Required: gameId, title, gameType (quiz | coding | simulation), content.
+  Optional: description, difficulty, skillTags, timeLimitSeconds, maxScore, active.
+
+  Quiz: content.questions[] with question, options[], correctAnswer.
+  Simulation: content.steps[] with prompt, choices[], correctChoice.
+
+6.3 Sample Games Included
+  - quiz-ds-basics.json       -> Data Science Basics (easy, 5 questions).
+  - quiz-algorithms.json      -> Algorithms & Data Structures (medium, 5 questions).
+  - simulation-system-design.json -> System Design Scenario (hard, 3 steps).
+
+--------------------------------------------------------------------------------
+7. API REFERENCE (SUMMARY)
+--------------------------------------------------------------------------------
+
+  POST   /api/auth/register          Body: { email, password, name, role? }
+  POST   /api/auth/login            Body: { email, password }
+  GET    /api/auth/me               Headers: Authorization: Bearer <token>
+
+  GET    /api/games                 List all games
+  GET    /api/games/:gameId         Get one game
+  POST   /api/games/submit          Auth. Body: { gameId, gameType, answers?, timeSpentSeconds?, ... }
+
+  GET    /api/intelligence/recommend        Auth. Returns recommended games, weakSkills, strongSkills
+  GET    /api/intelligence/learning-path    Auth. Query: limit. Returns path, weakSkills, strongSkills
+
+  GET    /api/employability/skill-gap       Auth. Returns gap[], needsWork[]
+  GET    /api/employability/career-score     Auth. Returns score, level, breakdown, metSkills, totalSkills
+  GET    /api/employability/resume-summary   Auth. Returns summary, skills[], highlights[]
+  GET    /api/employability/internship-match Auth. Returns matches[]
+
+  GET    /api/analytics/student      Auth. Query: userId? (admin/mentor can pass userId)
+  GET    /api/analytics/leaderboard  No auth. Returns leaderboard[]
+  GET    /api/analytics/admin        Auth + admin role. Returns platform analytics
+
+  GET    /api/admin/users           Auth + admin. List users (no passwords)
+  POST   /api/admin/games           Auth + admin. Body: game definition
+  POST   /api/admin/games/upload-json Auth + admin. Body: game or game[] to bulk insert
+
+  GET    /api/health                No auth. Returns { ok, storage }
+
+--------------------------------------------------------------------------------
+8. HOW TO RUN (STEP BY STEP)
+--------------------------------------------------------------------------------
+
+  Step 1 - Backend
+    cd backend
+    npm install
+    Copy .env.example to .env if needed
+    npm run seed
+    npm run dev   (or: node src/server.js)
+    Backend: http://localhost:4000
+
+  Step 2 - Frontend
+    cd frontend
+    npm install
+    npm run dev
+    Frontend: http://localhost:3000
+
+  Step 3 - Use the app
+    Open http://localhost:3000
+    Register or login (e.g. student@demo.com / student123)
+    Use Dashboard, Games, Employability, Analytics, Leaderboard; Admin if admin role.
+
+--------------------------------------------------------------------------------
+9. DEPLOYMENT (ZERO BUDGET)
+--------------------------------------------------------------------------------
+
+  Frontend: Vercel. Root: frontend. Build: npm run build. Set NEXT_PUBLIC_API_URL to backend URL.
+  Backend:  Render (Web Service). Root: backend. Build: npm install. Start: npm start.
+  Storage:  Use JSON (default) or set USE_JSON_STORAGE=false and MONGODB_URI (e.g. MongoDB Atlas free).
+
+--------------------------------------------------------------------------------
+10. FILE TREE (KEY FILES)
+--------------------------------------------------------------------------------
+
+  blacbucks/
+  |-- ARCHITECTURE.md
+  |-- README.md
+  |-- DOCUMENTATION.txt          (this file)
+  |-- backend/
+  |   |-- .env, .env.example
+  |   |-- package.json
+  |   |-- scripts/seed.js
+  |   |-- data/
+  |   |   |-- users.json, gameSessions.json, gameDefinitions.json
+  |   |   |-- games/
+  |   |   |   |-- quiz-ds-basics.json, quiz-algorithms.json, simulation-system-design.json
+  |   |-- src/
+  |   |   |-- config/index.js
+  |   |   |-- db/jsonStorage.js, adapters.js
+  |   |   |-- models/User.js, GameSession.js, GameDefinition.js
+  |   |   |-- middleware/auth.js
+  |   |   |-- engines/
+  |   |   |   |-- gameEngine/loader.js, runner.js
+  |   |   |   |-- intelligenceEngine/tracker.js, recommender.js
+  |   |   |   |-- employabilityEngine/skillGap.js, careerScore.js, resumeSummary.js, internshipMatch.js
+  |   |   |   |-- analyticsEngine/aggregator.js
+  |   |   |-- controllers/authController.js, gameController.js, intelligenceController.js,
+  |   |   |       employabilityController.js, analyticsController.js, adminController.js
+  |   |   |-- routes/auth.js, games.js, intelligence.js, employability.js, analytics.js, admin.js
+  |   |   |-- server.js
+  |-- frontend/
+  |   |-- package.json, next.config.js, tailwind.config.js, tsconfig.json, postcss.config.js
+  |   |-- next-env.d.ts
+  |   |-- src/
+  |   |   |-- app/
+  |   |   |   |-- layout.tsx, page.tsx, globals.css
+  |   |   |   |-- login/page.tsx, register/page.tsx, dashboard/page.tsx
+  |   |   |   |-- games/page.tsx, games/[gameId]/page.tsx
+  |   |   |   |-- employability/page.tsx, analytics/page.tsx, leaderboard/page.tsx, admin/page.tsx
+  |   |   |-- components/Nav.tsx, XPBar.tsx, Badges.tsx
+  |   |   |-- lib/api.ts
+
+--------------------------------------------------------------------------------
+END OF DOCUMENTATION
+--------------------------------------------------------------------------------
