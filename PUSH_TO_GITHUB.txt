@@ -1,0 +1,37 @@
+================================================================================
+  PUSH THIS PROJECT TO A NEW GITHUB REPO - STEPS
+================================================================================
+
+Step 1 - Create a new repository on GitHub
+------------------------------------------
+1. Go to https://github.com/new
+2. Repository name: e.g. "gamify-learning" or "blacbucks"
+3. Description (optional): "Gamify Learning, Amplify Employability - hackathon app"
+4. Choose Public
+5. Do NOT check "Add a README", "Add .gitignore", or "Choose a license"
+   (we already have these in the project)
+6. Click "Create repository"
+
+Step 2 - Add remote and push (run in project folder)
+------------------------------------------------------
+Open PowerShell or Command Prompt, then:
+
+  cd c:\Users\Srivi\Desktop\blacbucks
+
+Replace YOUR_USERNAME and YOUR_REPO with your GitHub username and repo name:
+
+  git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+  git branch -M main
+  git push -u origin main
+
+Example if your username is "johndoe" and repo is "gamify-learning":
+
+  git remote add origin https://github.com/johndoe/gamify-learning.git
+  git branch -M main
+  git push -u origin main
+
+If GitHub asks for credentials, use your GitHub username and a Personal Access
+Token (not your password). Create a token at: GitHub → Settings → Developer
+settings → Personal access tokens.
+
+================================================================================
